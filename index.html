@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>个人任务管理器</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- 顶部导航 -->
+      <header class="header">
+        <h1 class="logo">个人任务管理器</h1>
+        <button class="btn btn-secondary" id="themeToggle">🌙 深色模式</button>
+        <button class="btn btn-primary" id="addTaskBtn">添加任务</button>
+      </header>
+
+      <div class="main-content">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+          <div class="filters">
+            <h3>筛选</h3>
+<div class="filter-group">
+              <label>状态</label>
+              <select id="statusFilter" name="statusFilter" title="按状态筛选任务">
+                <option value="all">全部</option>
+                <option value="active">进行中</option>
+                <option value="completed">已完成</option>
+              </select>
+            </div>
+<div class="filter-group">
+              <label>优先级</label>
+              <select id="priorityFilter" name="priorityFilter" title="按优先级筛选任务">
+                <option value="all">全部</option>
+                <option value="high">高</option>
+                <option value="medium">中</option>
+                <option value="low">低</option>
+              </select>
+            </div>
+          </div>
+
+<div class="sorting">
+            <h3>排序</h3>
+            <select id="sortBy" name="sortBy" title="按指定条件排序任务">
+              <option value="createdAt">创建时间</option>
+              <option value="dueDate">截止日期</option>
+              <option value="priority">优先级</option>
+            </select>
+          </div>
+
+          <div class="stats">
+            <h3>统计</h3>
+            <div class="stat-item">
+              <span>总任务: </span>
+              <span id="totalTasks">0</span>
+            </div>
+            <div class="stat-item">
+              <span>已完成: </span>
+              <span id="completedTasks">0</span>
+            </div>
+            <div class="completion-progress">
+              <div class="progress-bar">
+                <div class="progress-fill" style="width: 0%"></div>
+              </div>
+              <div class="progress-text">完成率: 0%</div>
+            </div>
+          </div>
+
+          <div class="batch-actions">
+            <h3>批量操作</h3>
+            <button class="btn btn-secondary" id="completeAllBtn">
+              标记所有完成
+            </button>
+            <button class="btn btn-danger" id="clearCompletedBtn">
+              清除已完成
+            </button>
+            <button class="btn btn-primary" id="exportBtn">导出数据</button>
+            <button class="btn btn-primary" id="importBtn">导入数据</button>
+          </div>
+        </aside>
+
+        <!-- 主内容区 -->
+        <main class="task-area">
+          <div class="task-header">
+            <div class="search-box">
+              <input type="text" id="searchInput" placeholder="搜索任务..." />
+            </div>
+          </div>
+
+          <div class="task-list" id="taskList">
+            <!-- 任务列表将在这里动态生成 -->
+            <div class="empty-state" id="emptyState">
+              <p>暂无任务，点击"添加任务"开始管理你的任务吧！</p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <!-- 添加/编辑任务模态框 -->
+    <div class="modal" id="taskModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modalTitle">添加任务</h2>
+          <button class="close-btn" id="closeModal">&times;</button>
+        </div>
+        <form id="taskForm">
+          <div class="form-group">
+            <label for="taskTitle">标题</label>
+            <input type="text" id="taskTitle" required />
+          </div>
+          <div class="form-group">
+            <label for="taskDescription">描述</label>
+            <textarea id="taskDescription" rows="3"></textarea>
+          </div>
+<div class="form-group">
+            <label for="taskPriority">优先级</label>
+            <select id="taskPriority" name="taskPriority" title="选择任务优先级">
+              <option value="high">高</option>
+              <option value="medium" selected>中</option>
+              <option value="low">低</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="dueDate">截止日期</label>
+            <input type="date" id="dueDate" />
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" id="cancelBtn">
+              取消
+            </button>
+            <button type="submit" class="btn btn-primary">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- JavaScript 文件 -->
+    <script src="js/utils.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/taskManager.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
